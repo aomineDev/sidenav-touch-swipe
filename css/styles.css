@@ -1,0 +1,51 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sidenav {
+  height: 100%;
+  width: 250px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  padding-top: 60px;
+  z-index: 110;
+  color: white;
+  transform: translateX(-250px);
+}
+
+.sidenav.open {
+  transform: translateX(0);
+}
+
+.sidenav.transition {
+  transition: transform 0.3s ease;
+}
+
+.overlay.transition {
+  transition: opacity 0.3s ease,
+    visibility .3s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}

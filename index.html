@@ -4,60 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Document</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    }
 
-    .overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.5);
-      z-index: 100;
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    .sidenav {
-      height: 100%;
-      width: 250px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      background-color: #111;
-      padding-top: 60px;
-      z-index: 110;
-      color: white;
-      transform: translateX(-250px);
-    }
-
-    .sidenav.open {
-      transform: translateX(0);
-    }
-
-    .sidenav.transition {
-      transition: transform 0.3s ease;
-    }
-    .overlay.transition {
-      transition: opacity 0.3s ease,
-      visibility .3s ease;
-    }
-
-    .overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-  <div class="overlay"></div>
-  <div class="sidenav">
+  <div class="overlay" id="overlay"></div>
+  <div class="sidenav" id="sidenav">
     <h2>Sidenav</h2>
     <ul>
       <li><a href="#">Home</a></li>
@@ -68,84 +23,9 @@
 
   </div>
   <h1>Drawer</h1>
-  <button>toggle</button>
+  <button id="toggle-sidenav">toggle</button>
 
-  <script>
-    const button = document.querySelector('button')
-    const overlay = document.querySelector('.overlay')
-    const sidenav = document.querySelector('.sidenav')
-
-    button.addEventListener('click', () => {
-      sidenav.classList.add('open')
-      sidenav.classList.add('transition')
-      overlay.classList.add('transition')
-      overlay.classList.add('active')
-      currentSidebar = 0
-    })
-    overlay.addEventListener('click', () => {
-      sidenav.classList.remove('open')
-      overlay.classList.remove('active')
-      currentSidebar = -250
-    })
-
-    let startX = 0
-    let currentX = 0
-    let currentSidebar = -250
-    let isDragging = false
-
-    document.addEventListener('touchstart', e => {
-      startX = e.touches[0].clientX
-
-      isDragging = startX < 30 || sidenav.classList.contains('open')
-    })
-
-    document.addEventListener('touchmove', e => {
-      if (!isDragging) return
-
-      currentX = e.touches[0].clientX
-      let deltaX = currentX - startX
-      overlay.classList.remove('transition')
-      sidenav.classList.remove('transition')
-
-      if (sidenav.classList.contains('open')) {
-        deltaX = Math.max(-250, Math.min(0, deltaX))
-        currentSidebar = deltaX
-
-        sidenav.style.transform = `translateX(${deltaX}px)`
-        overlay.style.opacity = 1 + (deltaX / 250)
-      } else {
-        deltaX = Math.min(250, Math.max(0, deltaX))
-        currentSidebar = deltaX - 250
-
-        sidenav.style.transform = `translateX(${currentSidebar}px)`
-        overlay.style.visibility = 'visible'
-        overlay.style.opacity = deltaX / 250
-      }
-    })
-
-    document.addEventListener('touchend', e => {
-      if (!isDragging) return
-      isDragging = false
-
-      sidenav.classList.add('transition')
-      overlay.classList.add('transition')
-
-      console.log("currentSidebar " + currentSidebar)
-      if (currentSidebar > -125) {
-        overlay.classList.add('active')
-        sidenav.classList.add('open')
-        currentSidebar = 0
-      } else {
-        overlay.classList.remove('active')
-        sidenav.classList.remove('open')
-        currentSidebar = -250
-      }
-
-      sidenav.style.transform = ''
-      overlay.style.opacity = ''
-      overlay.style.visibility = ''
-    })
-  </script>
+  <script src="js/app.js"></script>
 </body>
 
 </html>
