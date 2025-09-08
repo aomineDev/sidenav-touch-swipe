@@ -20,7 +20,6 @@
       background-color: rgba(0, 0, 0, 0.5);
       z-index: 100;
       opacity: 0;
-      transition: all 0.3s ease;
       visibility: hidden;
     }
 
@@ -43,6 +42,10 @@
 
     .sidenav.transition {
       transition: transform 0.3s ease;
+    }
+    .overlay.transition {
+      transition: opacity 0.3s ease,
+      visibility .3s ease;
     }
 
     .overlay.active {
@@ -75,6 +78,7 @@
     button.addEventListener('click', () => {
       sidenav.classList.add('open')
       sidenav.classList.add('transition')
+      overlay.classList.add('transition')
       overlay.classList.add('active')
       currentSidebar = 0
     })
@@ -100,6 +104,7 @@
 
       currentX = e.touches[0].clientX
       let deltaX = currentX - startX
+      overlay.classList.remove('transition')
       sidenav.classList.remove('transition')
 
       if (sidenav.classList.contains('open')) {
@@ -123,6 +128,8 @@
       isDragging = false
 
       sidenav.classList.add('transition')
+      overlay.classList.add('transition')
+
       console.log("currentSidebar " + currentSidebar)
       if (currentSidebar > -125) {
         overlay.classList.add('active')
